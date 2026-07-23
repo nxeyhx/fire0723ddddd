@@ -1,0 +1,64 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; background: #f4f6f9; color: #333; line-height: 1.5; padding: 20px; }
+header { display: flex; justify-content: space-between; align-items: center; background: #1e293b; color: #fff; padding: 15px 25px; border-radius: 12px; margin-bottom: 20px; }
+header h1 { font-size: 1.5rem; }
+.badge { padding: 4px 10px; border-radius: 6px; font-weight: bold; background: #e2e8f0; color: #475569; }
+.badge.ok { background: #10b981; color: #fff; }
+.badge.no { background: #ef4444; color: #fff; }
+
+main { display: flex; flex-direction: column; gap: 20px; }
+.panel { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+.setup { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+.setup label { display: flex; flex-direction: column; font-size: 0.9rem; font-weight: 600; }
+.setup input, .setup select { margin-top: 5px; padding: 8px 12px; border: 1fr solid #cbd5e1; border-radius: 6px; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+button { padding: 8px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; background: #e2e8f0; color: #1e293b; transition: 0.2s; }
+button.primary { background: #2563eb; color: #fff; }
+button:hover { opacity: 0.9; }
+
+.selectionGuide { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 15px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 10px; }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+.summary article { background: #fff; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0; text-align: center; }
+.summary article span { font-size: 0.8rem; color: #64748b; }
+.summary article strong { display: block; font-size: 1.2rem; margin: 5px 0; color: #0f172a; }
+
+.layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+.map { position: relative; width: 100%; height: 500px; background: #e2e8f0; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; }
+.map img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Pointer events configuration to allow clicking sensors while showing path overlay */
+#pathLayer, #exitLayer {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none !important; /* Pass clicks through to sensorLayer */
+}
+
+#sensorLayer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+#sensorLayer .sensor {
+  position: absolute; width: 28px; height: 28px; transform: translate(-50%, -50%); /* Fixed alignment to center on exact coordinate */
+  border-radius: 50%; background: #2563eb; color: #fff; display: flex; align-items: center;
+  justify-content: center; font-size: 0.75rem; font-weight: bold; cursor: pointer;
+  pointer-events: auto !important; box-shadow: 0 2px 4px rgba(0,0,0,0.3); border: 2px solid #fff;
+  transition: transform 0.2s, background-color 0.2s;
+}
+#sensorLayer .sensor:hover {
+  transform: translate(-50%, -50%) scale(1.15); /* Keep centered on hover */
+}
+#sensorLayer .sensor::after {
+  content: ''; position: absolute; top: -8px; left: -8px; right: -8px; bottom: -8px; /* Expand click area */
+}
+
+.realgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+.card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; text-align: center; }
+.card .title { font-size: 0.8rem; color: #64748b; font-weight: 600; }
+.card .val { font-size: 1.1rem; font-weight: bold; margin: 4px 0; }
+
+.routes { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.routes article { background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 0.9rem; border: 1px solid #e2e8f0; }
+
+footer { text-align: center; font-size: 0.85rem; color: #94a3b8; margin-top: 20px; }
